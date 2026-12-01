@@ -32,9 +32,9 @@ For Spaces product patterns (architecture, async AppleScript, iTerm quirks, modu
 
 ### 2026-05-10: Picked up accumulated machine + tooling config
 
-Cleared a backlog of unstaged changes (`6350bf8`): `.gitconfig` Metatron auto-config + Netflix stash SSL certs + `push.autoSetupRemote`; `.zsh/aliases/claude.zsh` `cc`/`cr` shortcuts; `.zsh/tools/ctx.zsh` ctx-lenses sourcing (auto-picked by the `.zsh/tools/*.zsh` loop); `CLAUDE.md` repo-level deploy reminder.
+Cleared a backlog of unstaged changes (`6350bf8`): `.gitconfig` `push.autoSetupRemote`; `.zsh/aliases/claude.zsh` `cc`/`cr` shortcuts; `.zsh/tools/ctx.zsh` ctx-lenses sourcing (auto-picked by the `.zsh/tools/*.zsh` loop); `CLAUDE.md` repo-level deploy reminder.
 
-Pushed to both remotes: `origin` (`github.com/nowucca/dotfiles2`) and `netflix` (`git.netflix.net/corp/satkinson-dotfiles`).
+Pushed to `origin` (`github.com/nowucca/dotfiles2`).
 
 ## Open items
 
@@ -42,7 +42,7 @@ Pushed to both remotes: `origin` (`github.com/nowucca/dotfiles2`) and `netflix` 
 
 ## Quick references
 
-- Hammerspoon product (Spaces): `~/spaces/hs-spaces/hs-spaces/main/` → `github.netflix.net/satkinson/hs-spaces`
+- Hammerspoon product (Spaces): `~/Work/hs-spaces/main/`
 - Spaces design history (kept here for archival): `docs/superpowers/{specs,plans}/`
-- Branch: `main-zsh`. Pushed to both `origin` and `netflix` remotes; sync via `git push origin main-zsh && git push netflix main-zsh`.
+- Branch: `main-zsh`. Single remote `origin`; sync via `git push origin main-zsh`.
 - Dotfiles deploys to `~/` via `./bootstrap.sh -f` (rsync without `--delete` — see systemPatterns.md gotcha).

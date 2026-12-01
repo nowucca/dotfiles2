@@ -248,10 +248,6 @@ done
 **Related tools:**
 - `mmdc(1)` - Mermaid command-line interface
 
-## AUTHOR
-
-Created for Netflix Delivery Engineering documentation workflows.
-
 ## COPYRIGHT
 
 Copyright 2025. This is free software; you are free to change and redistribute it.

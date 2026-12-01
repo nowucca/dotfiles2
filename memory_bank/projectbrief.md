@@ -33,7 +33,7 @@ Future products plug in as siblings — drop a folder, add to `products.lua`.
 - macOS-only for Hammerspoon products. Shell config aims to also work on Linux.
 - Zsh as primary shell.
 - `bootstrap.sh -f` uses rsync **without** `--delete` — removing a file from the repo doesn't remove it from `~/`. Explicit `rm` required when retiring directories or replacing dirs with symlinks.
-- Sensitive data in `.netflix-extra` (gitignored).
+- Sensitive data in `~/.extra` (sourced by `.zshrc`, not committed).
 
 ## In scope (this repo)
 

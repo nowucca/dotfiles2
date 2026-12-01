@@ -14,17 +14,21 @@ For Spaces product progress (v1 task ledger, post-launch fixes, v1.5 outstanding
 
 ## Recent dotfiles work
 
+### 2026-12-01: Netflix config retired
+
+No longer at Netflix. Removed `.zsh/netflix.zsh`, Netflix/metatron blocks in `.gitconfig`, `/opt/nflx` PATH entries, the GHE login alias, and the Coder workspaces README. Git identity is now `steven.atkinson@gmail.com`. `bootstrap.sh` `ensureGitRepo` only pulls real clones (vendored `init/z` broke it).
+
 ### 2026-05-10: Picked up accumulated machine + tooling config
 
 Cleared backlog of unstaged changes (commit `6350bf8`):
 
-- `.gitconfig` — Metatron autoconfig block (managed by `metatron` CLI), Netflix stash + GHE SSL client-cert config, `push.autoSetupRemote = true`, user identity.
+- `.gitconfig` — `push.autoSetupRemote = true`, user identity.
 - `.zsh/aliases/claude.zsh` — `cc` and `cr` aliases (`claude --dangerously-skip-permissions` and its `--resume` variant).
 - `.zsh/tools/ctx.zsh` — one-liner sourcing ctx-lenses shell integration. Auto-picked by the `.zsh/tools/*.zsh` loop.
 - `.zshrc` — belt-and-suspenders eval of ctx-lenses setup.
 - `CLAUDE.md` — repo-level reminder pointing at `./bootstrap.sh -f` as the deploy command.
 
-Pushed both remotes: `origin` (github.com/nowucca/dotfiles2) and `netflix` (git.netflix.net/corp/satkinson-dotfiles).
+Pushed to `origin` (github.com/nowucca/dotfiles2).
 
 ### 2026-05-08: Spaces extracted; dotfiles becomes host-only
 
@@ -53,7 +57,6 @@ Merged 26 commits from `feat/spaces-v1` into `main-zsh` (fast-forward). Branch d
 
 - [ ] tmux plugin manager (TPM) for resurrect/continuum — unconfirmed if worth the dependency.
 - [ ] Async git prompt for even faster rendering on huge repos.
-- [ ] `pushall` alias for one-command multi-remote push (currently `git push origin main-zsh && git push netflix main-zsh`).
 
 ## Testing checklist for any zsh change
 

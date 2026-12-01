@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 
 echo Installing nowucca dotfiles....
-cd $HOME/dotfiles/nowucca/dotfiles
+cd "${DOTFILES_DIR:-$HOME/Work/dotfiles}" || exit 1
 source bootstrap.sh
 echo Installing brew formulae....
 cd $HOME
