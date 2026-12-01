@@ -33,7 +33,7 @@ prompt_git() {
     local use_fast_mode=0
 
     # Check if it's a known large repo
-    if grep -qE '(chromium/src\.git|github\.com[:/]Netflix|stash\.corp\.netflix\.com|code\.corp\.netflix\.com)' <<< "${repoUrl}"; then
+    if grep -qE 'chromium/src\.git' <<< "${repoUrl}"; then
         use_fast_mode=1
     else
         # Check repo size - if .git dir is > 100MB, use fast mode

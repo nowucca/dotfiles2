@@ -9,10 +9,6 @@ export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/s
 # ~/.local/bin — uv tools (aimee, etc.) install here on Linux workspaces
 [[ -d "$HOME/.local/bin" ]] && export PATH="$HOME/.local/bin:$PATH"
 
-# Netflix paths — present on both macOS and Linux workspaces
-[[ -d /opt/nflx/bin ]] && export PATH="/opt/nflx/bin:$PATH"
-[[ -d /opt/nflx ]] && export PATH="/opt/nflx:$PATH"
-
 # macOS/Homebrew paths (hardcoded for performance - avoids slow `eval "$(brew shellenv)"`)
 if is_mac; then
     export HOMEBREW_PREFIX="/opt/homebrew"

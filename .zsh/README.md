@@ -51,7 +51,7 @@ compinit -C  # Uses cached completions
 ```
 
 ### Fast Git Prompt
-Large repositories (Netflix, Chromium, or >100MB .git) use fast mode:
+Large repositories (Chromium, or >100MB .git) use fast mode:
 - Shows branch name + ⚡ indicator
 - Skips slow dirty/status checks
 

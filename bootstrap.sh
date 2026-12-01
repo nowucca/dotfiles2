@@ -24,7 +24,6 @@ function doIt() {
         --exclude ".osx" \
         --exclude "bootstrap.sh" \
         --exclude "README.md" \
-        --exclude "README.netflix_workspaces.md" \
         --exclude "LICENSE-MIT.txt" \
         --exclude "memory_bank/" \
         -avhq --no-perms . ~
