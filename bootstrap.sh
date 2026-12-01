@@ -5,8 +5,14 @@ cd "$(dirname "${(%):-%x}")"
 function ensureGitRepo() {
     local repo_url=$1
     local repo_folder=$2
-    [ -r ~/init/$repo_folder ] || (mkdir -p ~/init/$repo_folder && cd ~/init/ && git clone $repo_url)
-    (cd ~/init/$repo_folder && git pull -q)
+    local dest=~/init/$repo_folder
+    if [ -d "$dest/.git" ]; then
+        git -C "$dest" pull -q
+    elif [ -e "$dest" ]; then
+        echo "Skipping $repo_folder: $dest exists but is not a git clone"
+    else
+        mkdir -p ~/init && git clone -q "$repo_url" "$dest"
+    fi
 }
 
 function doIt() {
@@ -25,7 +31,6 @@ function doIt() {
     
     # Ensure required git repos
     ensureGitRepo https://github.com/altercation/solarized.git solarized
-    ensureGitRepo https://github.com/rupa/z.git z
     
     # Reload shell config
     source ~/.zshrc
