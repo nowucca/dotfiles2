@@ -20,7 +20,7 @@ Currently `products.lua` lists only `spaces`. Adding a future product is mechani
 
 ### 2026-02-09: Modular zsh config
 
-`.zsh/{core,aliases,functions,tools,prompt.zsh,netflix.zsh}`. Lazy-loaded NVM/SDKMAN. Auto-source loop picks up `.zsh/tools/*.zsh` (so the Spaces shim drops in without explicit sourcing).
+`.zsh/{core,aliases,functions,tools,prompt.zsh}`. Lazy-loaded NVM/SDKMAN. Auto-source loop picks up `.zsh/tools/*.zsh` (so the Spaces shim drops in without explicit sourcing).
 
 ## Patterns
 

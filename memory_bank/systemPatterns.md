@@ -10,7 +10,7 @@
 │   ├── aliases/                 # nav, general, macos, dev, git, hammerspoon, tmux
 │   ├── functions/               # utils, network
 │   ├── tools/                   # z, nvm, sdkman (lazy), ctx, spaces (symlink)
-│   ├── prompt.zsh, netflix.zsh
+│   ├── prompt.zsh
 ├── .hammerspoon/
 │   ├── init.lua                 # ~37-line host
 │   ├── products.lua             # `return { "spaces" }`

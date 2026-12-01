@@ -71,6 +71,10 @@ alias plistbuddy="/usr/libexec/PlistBuddy"
 alias airport='/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport'
 alias week='date +%V'
 
+# Personal
+alias todo="gvim ~/drive/todo"
+alias alacritty='/Applications/Alacritty.app/Contents/MacOS/alacritty &'
+
 # Clipboard
 alias cb="tr -d '\n' | pbcopy"
 

@@ -25,7 +25,7 @@ hs -c "hs.reload()"     # pick up Hammerspoon changes
 ```
 ~/Work/dotfiles/                        # source of truth
 ├── .zshrc, .zshenv, .tmux.conf
-├── .zsh/{core,aliases,functions,tools,prompt.zsh,netflix.zsh}
+├── .zsh/{core,aliases,functions,tools,prompt.zsh}
 ├── .hammerspoon/
 │   ├── init.lua                        # ~37-line host
 │   ├── products.lua                    # `return { "spaces" }`

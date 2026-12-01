@@ -251,7 +251,7 @@
 	# leaving every subsequent clone broken.
 	defaultBranch = main
 [user]
-	email = satkinson@netflix.com
+	email = steven.atkinson@gmail.com
 	name = Steven Atkinson
 
 [http "https://stash.prod.netflix.net:7006"]

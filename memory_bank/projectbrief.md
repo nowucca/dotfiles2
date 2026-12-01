@@ -8,7 +8,7 @@ Personal dotfiles repository for macOS configuration, shell setup, and Hammerspo
 
 ### Shell
 
-`.zshrc`, `.zshenv`, `.tmux.conf`, and the modular `.zsh/` tree (`core/`, `aliases/`, `functions/`, `tools/`, `prompt.zsh`, `netflix.zsh`). No oh-my-zsh; lazy-loaded NVM/SDKMAN; fast git-aware prompt.
+`.zshrc`, `.zshenv`, `.tmux.conf`, and the modular `.zsh/` tree (`core/`, `aliases/`, `functions/`, `tools/`, `prompt.zsh`). No oh-my-zsh; lazy-loaded NVM/SDKMAN; fast git-aware prompt.
 
 ### Hammerspoon host
 

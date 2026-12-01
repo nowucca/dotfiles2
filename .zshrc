@@ -10,7 +10,6 @@
 #     functions/  - Shell functions
 #     tools/      - Lazy-loaded tools (NVM, SDKMAN, etc.)
 #     prompt.zsh  - Prompt configuration
-#     netflix.zsh - Work-specific config
 #
 # Startup: run bootstrap.sh after installing brew on a new machine
 
@@ -69,9 +68,6 @@ if [[ -d "$_zsh_dir" ]]; then
     for file in "$_zsh_dir"/functions/*.zsh(N); do
         source "$file"
     done
-
-    # Work-specific config (Netflix)
-    [[ -f "$_zsh_dir/netflix.zsh" ]] && source "$_zsh_dir/netflix.zsh"
 fi
 
 unset _zsh_dir

@@ -39,7 +39,7 @@ Merged 26 commits from `feat/spaces-v1` into `main-zsh` (fast-forward). Branch d
 
 ### 2026-02-09: Modular zsh + tmux finalized
 
-- `.zsh/{core,aliases,functions,tools,prompt.zsh,netflix.zsh}` structure
+- `.zsh/{core,aliases,functions,tools,prompt.zsh}` structure
 - NVM/SDKMAN lazy-loaded
 - tmux with vim navigation, splits, mouse, Solarized
 

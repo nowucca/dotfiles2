@@ -33,8 +33,7 @@ This directory contains a modular zsh configuration optimized for:
 │   ├── nvm.zsh         # Node Version Manager (lazy loaded)
 │   └── sdkman.zsh      # SDKMAN (lazy loaded)
 │
-├── prompt.zsh          # Prompt with git status (fast mode for large repos)
-└── netflix.zsh         # Work-specific configuration
+└── prompt.zsh          # Prompt with git status (fast mode for large repos)
 ```
 
 ## Performance Features
