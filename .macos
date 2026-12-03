@@ -6,6 +6,13 @@
 # https://raw.githubusercontent.com/gretzky/dotfiles/main/macos/.macos
 ###############################################################################
 
+# Must be run as `zsh .macos`, not sourced: when sourced, the sudo keep-alive
+# loop below watches your interactive shell and never exits.
+if [[ $ZSH_EVAL_CONTEXT == *:file* ]]; then
+	echo "Run this with: zsh ${(%):-%x}" >&2
+	return 1
+fi
+
 # Close any open System Preferences panes, to prevent them from overriding
 # settings we’re about to change
 osascript -e 'tell application "System Settings" to quit' 2>/dev/null
@@ -52,7 +59,7 @@ defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
 defaults write com.apple.print.PrintingPrefs "Quit When Finished" -bool true
 
 # Remove duplicates in the “Open With” menu (also see `lscleanup` alias)
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -kill -r -domain local -domain system -domain user
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -r -domain local -domain system -domain user
 
 # Display ASCII control characters using caret notation in standard text views
 # Try e.g. `cd /tmp; unidecode "\x{0000}" > cc.txt; open -e cc.txt`
