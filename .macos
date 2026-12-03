@@ -133,7 +133,9 @@ defaults write NSGlobalDomain AppleMetricUnits -bool false
 sudo defaults write /Library/Preferences/com.apple.loginwindow showInputMenu -bool true
 
 # Set the timezone; see `sudo systemsetup -listtimezones` for other values
-sudo systemsetup -settimezone "America/Chicago" > /dev/null
+# (systemsetup prints a harmless "### Error:-99 ... InternetServices.m" on
+#  recent macOS even when it succeeds; check with `sudo systemsetup -gettimezone`)
+sudo systemsetup -settimezone "America/Chicago" > /dev/null 2>&1
 
 ###############################################################################
 # Energy saving — ALWAYS-ON (Crux: central box for agents / scheduled jobs)  #
