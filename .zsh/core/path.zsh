@@ -6,8 +6,10 @@
 # Start with a clean, explicit base PATH
 export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin"
 
-# ~/.local/bin — uv tools (aimee, etc.) install here on Linux workspaces
-[[ -d "$HOME/.local/bin" ]] && export PATH="$HOME/.local/bin:$PATH"
+# ~/.local/bin — Claude Code native installer, uv tools (aimee, etc.).
+# Added unconditionally so tools installed after login are found without
+# editing PATH again.
+export PATH="$HOME/.local/bin:$PATH"
 
 # macOS/Homebrew paths (hardcoded for performance - avoids slow `eval "$(brew shellenv)"`)
 if is_mac; then
