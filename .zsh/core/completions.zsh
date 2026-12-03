@@ -21,16 +21,24 @@ fi
 # Regenerate cache only once per day for better performance
 autoload -Uz compinit
 
-# Check if dump file exists and is less than 24 hours old
-if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
-    # Dump is old or doesn't exist - regenerate
-    compinit
-    # Pre-compile for faster loading next time
-    { zcompile "${ZDOTDIR:-$HOME}/.zcompdump" } &!
+# Regenerate the dump if it is more than 24 hours old
+_zcompdump="${ZDOTDIR:-$HOME}/.zcompdump"
+if [[ -n ${_zcompdump}(#qN.mh+24) ]]; then
+    compinit -d "$_zcompdump"
+    # compinit only rewrites the dump when fpath changes, so bump its mtime;
+    # otherwise every new shell sees it as stale and recompiles.
+    touch "$_zcompdump"
+    # Pre-compile for faster loading next time. zcompile creates the .zwc
+    # read-only (0444), so if another shell starting at the same moment has
+    # just created it, skip rather than fail with "can't write zwc file".
+    if [[ ! -e "${_zcompdump}.zwc" || -w "${_zcompdump}.zwc" ]]; then
+        { zcompile "$_zcompdump" } 2>/dev/null &!
+    fi
 else
     # Use cached completions
-    compinit -C
+    compinit -C -d "$_zcompdump"
 fi
+unset _zcompdump
 
 # Completion styling
 zstyle ':completion:*' menu select                          # Use menu selection
