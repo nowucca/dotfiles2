@@ -190,6 +190,8 @@ brew cask install mysqlworkbench
 brew install grpcurl
 brew install grpcui
 
+brew install --cask slack
+
 #Powershell for Mac
 brew install --cask powershell
 
