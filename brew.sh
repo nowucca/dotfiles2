@@ -192,6 +192,9 @@ brew install grpcui
 
 brew install --cask slack
 
+#Tailscale network 
+brew install --cask tailscale
+
 #Powershell for Mac
 brew install --cask powershell
 
