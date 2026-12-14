@@ -15,6 +15,41 @@ function ensureGitRepo() {
     fi
 }
 
+# Default Python for python3/python. Installed with uv into ~/.local/bin,
+# which path.zsh puts ahead of Homebrew. Other Pythons (e.g. the system 3.9)
+# are left alone and stay callable by full path or versioned name.
+DEFAULT_PYTHON=3.13
+
+function ensurePython() {
+    local uv=${commands[uv]:-}
+    [[ -z "$uv" && -x ~/.local/bin/uv ]] && uv=~/.local/bin/uv
+    [[ -z "$uv" && -x /opt/homebrew/bin/uv ]] && uv=/opt/homebrew/bin/uv
+    if [[ -z "$uv" ]]; then
+        echo "Skipping Python $DEFAULT_PYTHON: uv not found (brew install uv)"
+        return 0
+    fi
+
+    # Idempotent: downloads $DEFAULT_PYTHON only if uv doesn't have it yet.
+    # --default also links ~/.local/bin/python3 and ~/.local/bin/python to it
+    # (still an experimental uv feature; the env var silences its warning and
+    # is ignored by uv versions that don't know it).
+    if ! UV_PREVIEW_FEATURES=python-install-default \
+        "$uv" python install --quiet --default "$DEFAULT_PYTHON"; then
+        echo "Warning: could not install Python $DEFAULT_PYTHON; see the uv error above"
+        return 0
+    fi
+
+    # uv leaves a python3 it didn't create in place (and says so only without
+    # --quiet), so check what python3 now points at.
+    local py3="$("$uv" python dir --bin)/python3"
+    if [[ "$("$py3" -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null)" != "$DEFAULT_PYTHON" ]]; then
+        echo "Warning: $py3 is not Python $DEFAULT_PYTHON and uv won't replace it."
+        echo "  To take it over: uv python install --default --force $DEFAULT_PYTHON"
+        return 0
+    fi
+    rehash 2>/dev/null
+}
+
 function doIt() {
     echo "Syncing dotfiles..."
     
@@ -30,6 +65,9 @@ function doIt() {
     
     # Ensure required git repos
     ensureGitRepo https://github.com/altercation/solarized.git solarized
+
+    # Ensure the default Python
+    ensurePython
     
     # Reload shell config
     source ~/.zshrc
@@ -50,6 +88,9 @@ function showHelp() {
     echo "  1. Install Homebrew: /bin/bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
     echo "  2. Run: ./bootstrap.sh"
     echo "  3. Run: ./brew.sh (optional, installs common tools)"
+    echo ""
+    echo "Each run also installs Python $DEFAULT_PYTHON with uv (if missing) and makes it"
+    echo "the default python3/python. Older Pythons are left installed."
 }
 
 # Parse arguments
@@ -78,3 +119,5 @@ esac
 unset doIt
 unset showHelp
 unset ensureGitRepo
+unset ensurePython
+unset DEFAULT_PYTHON
