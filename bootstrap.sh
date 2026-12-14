@@ -30,6 +30,9 @@ function doIt() {
     
     # Ensure required git repos
     ensureGitRepo https://github.com/altercation/solarized.git solarized
+
+    # Claude Code skills: Constellize marketplace plugins + nowucca/skills
+    ./bin/install-claude-skills.sh || echo "Claude skills install failed; re-run bin/install-claude-skills.sh"
     
     # Reload shell config
     source ~/.zshrc
@@ -50,6 +53,9 @@ function showHelp() {
     echo "  1. Install Homebrew: /bin/bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
     echo "  2. Run: ./bootstrap.sh"
     echo "  3. Run: ./brew.sh (optional, installs common tools)"
+    echo ""
+    echo "Claude Code skills are installed by bin/install-claude-skills.sh (run by bootstrap;"
+    echo "needs the claude CLI and GitHub auth for the private nowucca/skills repo)."
 }
 
 # Parse arguments
