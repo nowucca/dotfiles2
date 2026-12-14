@@ -6,11 +6,6 @@
 # Start with a clean, explicit base PATH
 export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin"
 
-# ~/.local/bin — Claude Code native installer, uv tools (aimee, etc.).
-# Added unconditionally so tools installed after login are found without
-# editing PATH again.
-export PATH="$HOME/.local/bin:$PATH"
-
 # macOS/Homebrew paths (hardcoded for performance - avoids slow `eval "$(brew shellenv)"`)
 if is_mac; then
     export HOMEBREW_PREFIX="/opt/homebrew"
@@ -23,6 +18,12 @@ if is_mac; then
     # kubectl
     [[ -d "$HOME/.kube/bin" ]] && export PATH="$HOME/.kube/bin:$PATH"
 fi
+
+# ~/.local/bin — Claude Code native installer, uv tools (aimee, etc.) and the
+# uv-managed default python3/python (see bootstrap.sh). Added unconditionally
+# so tools installed after login are found without editing PATH again, and
+# after Homebrew so it comes first: a Homebrew python3 must not shadow it.
+export PATH="$HOME/.local/bin:$PATH"
 
 # Add current directory (careful with this in production)
 export PATH="$PATH:."
