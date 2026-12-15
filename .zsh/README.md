@@ -27,7 +27,7 @@ This directory contains a modular zsh configuration optimized for:
 ├── functions/          # Shell functions
 │   ├── utils.zsh       # General utilities (mkd, fs, targz)
 │   ├── network.zsh     # Network functions (digga, getcertnames, server)
-│   └── roadmap.zsh     # roadmap_status health check (alias roadmap-status)
+│   └── roadmap.zsh     # roadmap_status health check
 │
 ├── tools/              # External tool integration
 │   ├── z.zsh           # Directory jumping
