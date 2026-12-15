@@ -190,6 +190,9 @@ brew cask install mysqlworkbench
 brew install grpcurl
 brew install grpcui
 
+#Cloudfare
+brew install cloudflared
+
 brew install --cask slack
 
 #Tailscale network 
