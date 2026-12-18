@@ -202,6 +202,10 @@ brew install --cask slack
 #Tailscale network 
 brew install --cask tailscale
 
+# LaTeX for Mac
+brew install --cask mactex 
+brew install --cask docker-desktop
+
 #Powershell for Mac
 brew install --cask powershell
 
