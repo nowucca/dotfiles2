@@ -193,6 +193,10 @@ brew install grpcui
 #Cloudfare
 brew install cloudflared
 
+# Terraform (HashiCorp's tap; homebrew-core stopped shipping it after the license change)
+brew tap hashicorp/tap
+brew install hashicorp/tap/terraform
+
 brew install --cask slack
 
 #Tailscale network 
