@@ -20,8 +20,9 @@ ln -s "${BREW_PREFIX}/bin/gsha256sum" "${BREW_PREFIX}/bin/sha256sum"
 brew install moreutils
 # Install GNU `find`, `locate`, `updatedb`, and `xargs`, `g`-prefixed.
 brew install findutils
-# Install GNU `sed`, overwriting the built-in `sed`.
-brew install gnu-sed --with-default-names
+# Install GNU `sed`, `g`-prefixed.
+# To use it as `sed`, add `$(brew --prefix gnu-sed)/libexec/gnubin` to `$PATH`.
+brew install gnu-sed
 # Install a modern version of Zsh.
 brew install zsh
 brew install zsh-completions
@@ -39,7 +40,7 @@ brew install wget
 brew install gnupg
 
 # Install more recent versions of some macOS tools.
-brew install vim --with-override-system-vi
+brew install vim
 brew install grep
 brew install openssh
 brew install openssl
@@ -48,9 +49,9 @@ brew install php
 brew install gmp
 
 # Install font tools.
-brew tap bramstein/webfonttools
-brew install sfnt2woff
-brew install sfnt2woff-zopfli
+# Full tap names are needed: Homebrew 6+ refuses short names from untrusted taps.
+brew install bramstein/webfonttools/sfnt2woff
+brew install bramstein/webfonttools/sfnt2woff-zopfli
 brew install woff2
 
 # Install some CTF tools; see https://github.com/ctfs/write-ups.
@@ -63,7 +64,6 @@ brew install dex2jar
 brew install dns2tcp
 brew install fcrackzip
 brew install foremost
-brew install hashpump
 brew install hydra
 brew install john
 brew install knock
@@ -74,7 +74,6 @@ brew install socat
 brew install sqlmap
 brew install tcpflow
 brew install tcpreplay
-brew install tcptrace
 brew install ucspi-tcp # `tcpserver` etc.
 brew install xpdf
 brew install xz
@@ -87,9 +86,9 @@ brew install ack
 #brew install exiv2
 brew install git
 brew install git-lfs
-brew install git-credential-manager
+brew install --cask git-credential-manager
 brew install gs
-brew install imagemagick --with-webp
+brew install imagemagick
 brew install lua
 brew install lynx
 brew install p7zip
@@ -103,14 +102,13 @@ brew install vbindiff
 brew install zopfli
 
 # Install my binaries.
-brew install maven31
+brew install maven
 brew install node
-brew install wireshark --with-lua
+brew install wireshark
 brew install docker
 brew install docker-machine
 brew install id3lib
 brew install xmlstarlet
-brew install kdiff3
 brew install gpg
 brew install ag
 brew install gradle
@@ -118,59 +116,52 @@ brew install lz4
 brew install jq
 brew install rpm
 brew install golang
-brew install maven@3.6
 
 # Install my cask-based binaries.
-#brew install phinze/cask/brew-cask
-brew tap homebrew/cask
-brew tap caskroom/versions
-brew cask install alfred
-brew cask install hazel
-brew cask install perforce
-brew cask install p4v
-brew cask install github 
-brew cask install google-chrome 
-brew cask install slack
-brew cask install imagealpha 
-brew cask install imageoptim 
-brew cask install iterm2 
-brew cask install macvim
-brew cask install miro-video-converter 
-brew cask install opera 
-brew cask install sublime-text 
-brew cask install the-unarchiver 
-brew cask install thunderbird 
-brew cask install transmission 
-brew cask install ukelele 
-brew cask install virtualbox 
-brew cask install vlc 
+brew install --cask alfred
+brew install --cask hazel
+brew install --cask perforce
+brew install --cask p4v
+brew install --cask github 
+brew install --cask google-chrome 
+brew install --cask slack
+brew install --cask imageoptim 
+brew install --cask iterm2 
+brew install --cask macvim-app
+brew install --cask opera 
+brew install --cask sublime-text 
+brew install --cask the-unarchiver 
+brew install --cask thunderbird 
+brew install --cask transmission 
+brew install --cask ukelele 
+brew install --cask virtualbox 
+brew install --cask vlc 
 
-brew cask install gimp
-brew cask install macvim
-brew cask install kdiff3
+brew install --cask gimp
+brew install --cask kdiff3
 
-brew cask install remote-desktop-connection
+brew install --cask windows-app
 
-brew cask install little-snitch
-brew cask install micro-snitch
+brew install --cask little-snitch
+brew install --cask micro-snitch
 
 # Security tool
-brew cask install owasp-zap
+brew install --cask zap
 
 #Ext4
-brew cask install osxfuse
-brew install ext4fuse
+brew install --cask macfuse
+brew install gromgit/fuse/ext4fuse-mac
 
 #Utilities
 brew install dos2unix
 brew install bzip2
-brew install geoip
+brew install libmaxminddb
 
 # GPG suite
-brew cask install gpg-suite
+brew install --cask gpg-suite
 
 # TCL 
-brew cask install tcl
+brew install tcl-tk
 
 #Java
 brew install jenv
@@ -183,7 +174,7 @@ brew install gh
 
 # MYSQL
 brew install mysql
-brew cask install mysqlworkbench
+brew install --cask mysqlworkbench
 #brew install parity --stable
 
 #GRPC 
@@ -197,17 +188,15 @@ brew install cloudflared
 brew tap hashicorp/tap
 brew install hashicorp/tap/terraform
 
-brew install --cask slack
-
 #Tailscale network 
-brew install --cask tailscale
+brew install --cask tailscale-app
 
 # LaTeX for Mac
 brew install --cask mactex 
 brew install --cask docker-desktop
 
 #Powershell for Mac
-brew install --cask powershell
+brew install powershell
 
 #Security
 brew install dependency-check
