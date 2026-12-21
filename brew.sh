@@ -64,7 +64,6 @@ brew install dex2jar
 brew install dns2tcp
 brew install fcrackzip
 brew install foremost
-brew install hydra
 brew install john
 brew install knock
 brew install netpbm
@@ -106,7 +105,6 @@ brew install maven
 brew install node
 brew install wireshark
 brew install docker
-brew install docker-machine
 brew install id3lib
 brew install xmlstarlet
 brew install gpg
