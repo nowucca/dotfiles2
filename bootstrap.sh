@@ -68,6 +68,11 @@ function doIt() {
 
     # Ensure the default Python
     ensurePython
+
+    # Give iTerm's default profile the Solarized Dark colors (once per Mac)
+    if [[ "$OSTYPE" == darwin* ]]; then
+        PATH="$HOME/.local/bin:$PATH" ~/bin/iterm-solarized || echo "Warning: could not set iTerm colors"
+    fi
     
     # Reload shell config
     source ~/.zshrc

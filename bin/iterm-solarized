@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Apply init/Solarized Dark.itermcolors to iTerm2's default profile.
+
+Importing an .itermcolors file only adds it to the preset list, and a Dynamic
+Profile can't normally be the default, so this edits the default profile itself.
+
+Runs once per machine (so a theme you pick later is kept); --force reapplies.
+The previous settings are backed up next to the marker file.
+"""
+import os
+import plistlib
+import subprocess
+import sys
+from pathlib import Path
+
+DOMAIN = "com.googlecode.iterm2"
+COLORS = Path(__file__).resolve().parent.parent / "init/Solarized Dark.itermcolors"
+STATE = Path.home() / ".local/state/dotfiles"
+MARKER = STATE / "iterm-solarized.done"
+BACKUP = STATE / "iterm2-before-solarized.plist"
+
+
+def main():
+    if sys.platform != "darwin":
+        return 0
+    if MARKER.exists() and "--force" not in sys.argv[1:]:
+        return 0
+
+    exported = subprocess.run(["defaults", "export", DOMAIN, "-"], capture_output=True)
+    prefs = plistlib.loads(exported.stdout) if exported.returncode == 0 and exported.stdout else {}
+    guid = prefs.get("Default Bookmark Guid")
+    profile = next((p for p in prefs.get("New Bookmarks", []) if p.get("Guid") == guid), None)
+    if guid is None or profile is None:
+        print("iTerm: no default profile yet. Open iTerm once, quit it, then run "
+              "~/bin/iterm-solarized from Terminal.app")
+        return 0
+
+    # iTerm keeps separate light/dark copies of each color; set all of them so
+    # the result is the same whichever mode is active.
+    colors = plistlib.loads(COLORS.read_bytes())
+    wanted = {key + suffix: value for key, value in colors.items()
+              for suffix in ("", " (Light)", " (Dark)")}
+
+    if any(profile.get(key) != value for key, value in wanted.items()):
+        # A running iTerm would write its in-memory settings back over ours.
+        if subprocess.run(["pgrep", "-x", "iTerm2"], stdout=subprocess.DEVNULL).returncode == 0:
+            print("iTerm: Solarized not applied because iTerm is running. Quit it, then run "
+                  "~/bin/iterm-solarized from Terminal.app")
+            return 0
+        STATE.mkdir(parents=True, exist_ok=True)
+        BACKUP.write_bytes(exported.stdout)
+        os.chmod(BACKUP, 0o600)
+        profile.update(wanted)
+        subprocess.run(["defaults", "import", DOMAIN, "-"], input=plistlib.dumps(prefs), check=True)
+        print(f"iTerm: Solarized Dark applied to the default profile (backup: {BACKUP})")
+
+    STATE.mkdir(parents=True, exist_ok=True)
+    MARKER.touch()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
