@@ -1,1 +1,1 @@
-/Users/satkinson/Work/hs-spaces/main/shell/spaces.zsh
+../../Work/hs-spaces/main/shell/spaces.zsh

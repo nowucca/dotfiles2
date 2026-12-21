@@ -49,13 +49,13 @@ end
 return { "spaces" }
 ```
 
-`.hammerspoon/spaces` is an absolute symlink into `~/spaces/hs-spaces/hs-spaces/main/hammerspoon/spaces`.
+`.hammerspoon/spaces` is a relative symlink (resolved from `~` after bootstrap, so it works for any username) into `~/spaces/hs-spaces/hs-spaces/main/hammerspoon/spaces`.
 
 ## Adding a new product
 
 1. Create the new product repo under `~/spaces/<name>/<name>/main/`.
 2. Lay out `hammerspoon/<name>/init.lua` exporting `start()` and `stop()`.
-3. From dotfiles: `ln -s /Users/satkinson/spaces/<name>/<name>/main/hammerspoon/<name> .hammerspoon/<name>`.
+3. From dotfiles: `ln -s ../spaces/<name>/<name>/main/hammerspoon/<name> .hammerspoon/<name>`.
 4. Add `"<name>"` to `.hammerspoon/products.lua`.
 5. `./bootstrap.sh -f && hs -c "hs.reload()"`.
 

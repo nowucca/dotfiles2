@@ -63,11 +63,11 @@ For everything inside the Spaces product (architecture, modules, the async Apple
 Products live in their own repos under `~/spaces/`. Dotfiles symlinks them in:
 
 ```
-.hammerspoon/spaces -> /Users/satkinson/spaces/hs-spaces/hs-spaces/main/hammerspoon/spaces
-.zsh/tools/spaces.zsh -> /Users/satkinson/spaces/hs-spaces/hs-spaces/main/shell/spaces.zsh
+.hammerspoon/spaces -> ../spaces/hs-spaces/hs-spaces/main/hammerspoon/spaces
+.zsh/tools/spaces.zsh -> ../../Work/hs-spaces/main/shell/spaces.zsh
 ```
 
-`bootstrap.sh` uses `rsync -avhq --no-perms` — `-a` includes `-l`, which preserves symlinks rather than dereferencing them. So `~/.hammerspoon/spaces` ends up as a symlink to the absolute path of the product repo.
+`bootstrap.sh` uses `rsync -avhq --no-perms` — `-a` includes `-l`, which preserves symlinks rather than dereferencing them. So `~/.hammerspoon/spaces` ends up as a symlink to the product repo. Targets are relative to the deployed location in `~`, not to this checkout: they work for any username, but look dangling inside the dotfiles repo itself.
 
 **Gotcha:** rsync without `--delete` won't replace a directory with a symlink. The first time a directory becomes a symlink in the repo, you must `rm -rf` the runtime location before `bootstrap.sh -f`:
 
